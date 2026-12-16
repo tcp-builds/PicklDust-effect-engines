@@ -1,0 +1,20 @@
+{
+  "name": "pickldust-effect-engines",
+  "version": "0.1.0",
+  "description": "Lighting effects engines from PicklDust, for smart lights.",
+  "license": "GPL-3.0-or-later",
+  "author": "The Curiosity Paradox",
+  "private": true,
+  "main": "src/loop.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*-test.js\"",
+    "play": "node examples/play.js",
+    "demo": "node examples/demo.js"
+  },
+  "dependencies": {
+    "node-dtls-client": "^2.0.2"
+  }
+}

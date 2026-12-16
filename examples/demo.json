@@ -1,0 +1,181 @@
+{
+  "fadeOutMs": 1000,
+  "end": "fade",
+  "endLines": { "cut": "Cut to black.", "fade": "Fade to black." },
+  "score": { "end": "cut" },
+  "slow": {
+    "end": "fade",
+    "fadeOutMs": 3000,
+    "crossfadeMs": 3000,
+    "segments": {
+      "Step: rotate": { "enabled": false },
+      "Chase: sweep, back and forth": {
+        "name": "Chase: spark",
+        "description": "Groups of three lights fade up in amber and blue, then fade as the next group rises.",
+        "colors": ["#ff8c00", "#0000ff", "#ff8c00"],
+        "patch": "spark",
+        "curve": "bloom",
+        "speed": 4,
+        "direction": "forward",
+        "points": 3,
+        "spacing": 2
+      },
+      "Stack: chase revealing wash": {
+        "description": "Groups of three lights fade up, showing the shifting wash, then fade as the next group rises.",
+        "layers": [
+          {
+            "engine": "wash",
+            "patch": "flow",
+            "colors": ["#0000ff", "#ff00c8", "#ff0000"],
+            "speed": 4
+          },
+          {
+            "engine": "chase",
+            "patch": "spark",
+            "colors": ["#ffffff", "#ffffff", "#ffffff"],
+            "curve": "bloom",
+            "speed": 4,
+            "direction": "forward",
+            "points": 3,
+            "spacing": 2,
+            "paint": "reveal"
+          }
+        ]
+      },
+      "Showcase: every light on its own": {
+        "description": "Each light glides slowly on its own through red, amber, green, blue and magenta, updated about 50 times a second.",
+        "speed": 2
+      },
+      "Finale: groups, freeze, drift": {
+        "finale": {
+          "lines": {
+            "groups": "Red, blue, magenta glide around room.",
+            "freeze": "All fade up, colors freeze."
+          },
+          "switchEvery": 2,
+          "switches": 9,
+          "crossfadeMs": 1500,
+          "freezeFadeInMs": 2000,
+          "holdMs": 4000,
+          "drift": { "speed": 4 }
+        }
+      }
+    }
+  },
+  "segments": [
+    {
+      "name": "Step: rotate",
+      "description": "Colors jump from light to light: red, blue, green and amber, once every 1.2 seconds.",
+      "engine": "step",
+      "patch": "rotate",
+      "colors": ["#ff0000", "#0000ff", "#00ff00", "#ff8c00"],
+      "speed": 1.2,
+      "direction": "forward",
+      "duration": 12
+    },
+    {
+      "name": "Oscillate: swell",
+      "description": "The lights swell to a bright warm white, then quickly dim.",
+      "engine": "oscillate",
+      "patch": "swell",
+      "colors": ["warm white"],
+      "speed": 4.5,
+      "duration": 12
+    },
+    {
+      "name": "Wash: flow",
+      "description": "The whole room shifts through blue, magenta and red.",
+      "engine": "wash",
+      "patch": "flow",
+      "colors": ["#0000ff", "#ff00c8", "#ff0000"],
+      "speed": 4,
+      "duration": 12
+    },
+    {
+      "name": "Chase: sweep, back and forth",
+      "description": "An amber head paints the lights blue, then erases them on its way back.",
+      "engine": "chase",
+      "patch": "sweep",
+      "colors": ["#ff8c00", "#0000ff"],
+      "speed": 0.5,
+      "direction": "pingpong",
+      "duration": 12
+    },
+    {
+      "name": "Stack: chase revealing wash",
+      "description": "An amber head paints across the lights, leaving behind it a shifting wash of blue, magenta and red.",
+      "engine": "stack",
+      "layers": [
+        {
+          "engine": "wash",
+          "patch": "flow",
+          "colors": ["#0000ff", "#ff00c8", "#ff0000"],
+          "speed": 4
+        },
+        {
+          "engine": "chase",
+          "patch": "sweep",
+          "colors": ["#ff8c00"],
+          "speed": 0.62,
+          "direction": "pingpong",
+          "paint": "reveal",
+          "glide": true,
+          "headOpacity": 0.68
+        }
+      ],
+      "duration": 12
+    },
+    {
+      "name": "Showcase: every light on its own",
+      "description": "Each light glides on its own through red, amber, green, blue and magenta, updated about 50 times a second.",
+      "engine": "wash",
+      "patch": "carousel",
+      "colors": ["#ff0000", "#ff8c00", "#00ff00", "#0000ff", "#ff00ff"],
+      "speed": 0.4,
+      "curve": "linear",
+      "showcase": true,
+      "duration": 12
+    },
+    {
+      "name": "Finale: groups, freeze, drift",
+      "description": "A short score for a performer.",
+      "engine": "stack",
+      "finale": {
+        "bridge": {
+          "toWhiteMs": 2500,
+          "whiteKelvin": 2400,
+          "whiteHoldMs": 5000,
+          "toBlackMs": 3000,
+          "darkHoldMs": 0,
+          "groupsFadeUpMs": 6000
+        },
+        "groups": [
+          { "name": "group-1", "lights": [1, 2, 3], "color": "#ff0000" },
+          { "name": "group-2", "lights": [4, 5, 6], "color": "#0000ff" },
+          { "name": "group-3", "lights": [7, 8, 9], "color": "#ff00c8" }
+        ],
+        "lines": {
+          "white": "Warm white.",
+          "black": "Fade out.",
+          "groups": "Red, blue, magenta cut around room.",
+          "freeze": "All on, colors freeze.",
+          "fade": "Freeze fades out.",
+          "drift": "Drift rises, brightens.",
+          "hold": "Hold at full."
+        },
+        "switchEvery": 0.5,
+        "switches": 30,
+        "holdMs": 2000,
+        "freezeFadeMs": 6000,
+        "driftStartsAt": 0.5,
+        "driftFadeInMs": 12000,
+        "fullHold": 3,
+        "drift": {
+          "patch": "drift",
+          "colors": ["#ff8c00", "#ff0000", "#ff00c8", "#0000ff"],
+          "speed": 3
+        }
+      }
+    }
+  ]
+}

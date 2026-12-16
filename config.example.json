@@ -1,0 +1,11 @@
+{
+  "bridgeIp": "YOUR_BRIDGE_IP",
+  "applicationKey": "YOUR_APPLICATION_KEY",
+  "clientKey": "YOUR_CLIENT_KEY",
+  "entertainmentAreaId": "YOUR_ENTERTAINMENT_AREA_ID",
+  "lights": [
+    { "id": "light-1", "channel": 0 },
+    { "id": "light-2", "channel": 1 },
+    { "id": "light-3", "channel": 2 }
+  ]
+}
